@@ -1,0 +1,248 @@
+:root {
+    --nx-space-1: 0.5rem;
+    --nx-space-2: 1rem;
+    --nx-space-3: 1.5rem;
+    --nx-space-4: 2rem;
+    --nx-space-5: 2.5rem;
+    --nx-space-6: 3rem;
+    --nx-radius-sm: 10px;
+    --nx-radius-md: 14px;
+    --nx-radius-lg: 20px;
+    --nx-shadow-sm: 0 8px 22px rgba(2, 8, 20, 0.24);
+    --nx-shadow-md: 0 18px 44px rgba(2, 8, 20, 0.34);
+    --nx-shadow-lg: 0 26px 58px rgba(2, 8, 20, 0.42);
+    --nx-motion-fast: 200ms ease-in-out;
+    --nx-motion-normal: 280ms ease-in-out;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: Manrope, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Space Grotesk", Outfit, Manrope, sans-serif;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-top: 0;
+}
+
+h1 { font-size: clamp(2rem, 3.5vw, 3rem); }
+h2 { font-size: clamp(1.55rem, 2.7vw, 2.2rem); }
+h3 { font-size: clamp(1.25rem, 2.1vw, 1.65rem); }
+h4 { font-size: clamp(1.1rem, 1.8vw, 1.35rem); }
+h5 { font-size: 1.02rem; }
+h6 { font-size: 0.94rem; }
+
+p, li, input, textarea, select, button {
+    font-size: 1rem;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -18%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background:
+        radial-gradient(35% 35% at 15% 20%, rgba(56, 189, 248, 0.1), transparent 70%),
+        radial-gradient(42% 42% at 88% 12%, rgba(99, 102, 241, 0.1), transparent 70%),
+        radial-gradient(40% 40% at 60% 88%, rgba(16, 185, 129, 0.1), transparent 70%);
+    animation: nxMeshFloat 22s linear infinite alternate;
+}
+
+body::after {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity: 0.28;
+}
+
+@keyframes nxMeshFloat {
+    0% { transform: translate3d(-1.5%, -1.5%, 0) scale(1); }
+    100% { transform: translate3d(1.5%, 1.5%, 0) scale(1.04); }
+}
+
+.sidebar,
+.stat-card,
+.feature-card,
+.course-card,
+.lesson-text,
+.lesson-interactive,
+.player-stats,
+.level-selector,
+.daily-challenge-card,
+.xp-popup,
+.auth-card,
+.profile-header {
+    border-radius: var(--nx-radius-md) !important;
+    box-shadow: var(--nx-shadow-md);
+    backdrop-filter: blur(9px);
+}
+
+.sidebar {
+    border-right: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.sb-brand-text,
+.explorer-title,
+.lb-title,
+.brand-title,
+.welcome-hero h1 {
+    background: linear-gradient(90deg, #93c5fd, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sb-brand-logo {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+}
+
+.nav-item,
+.btn,
+.course-btn,
+.dc-btn,
+.tab-btn,
+.editor-action-btn,
+.check-btn,
+.drag-reset-btn,
+.drag-shuffle-btn,
+.nav-btn {
+    transition:
+        transform var(--nx-motion-fast),
+        box-shadow var(--nx-motion-fast),
+        border-color var(--nx-motion-fast),
+        background var(--nx-motion-fast),
+        color var(--nx-motion-fast);
+}
+
+.nav-item:hover,
+.btn:hover,
+.course-btn:hover,
+.dc-btn:hover,
+.tab-btn:hover,
+.editor-action-btn:hover,
+.check-btn:hover,
+.drag-reset-btn:hover,
+.drag-shuffle-btn:hover,
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--nx-shadow-sm);
+}
+
+.course-card,
+.stat-card,
+.feature-card,
+.lb-row,
+.dc-card,
+.badge-card,
+.wstat-card,
+.lesson-item {
+    transition:
+        transform var(--nx-motion-normal),
+        box-shadow var(--nx-motion-normal),
+        border-color var(--nx-motion-normal),
+        background var(--nx-motion-normal);
+}
+
+.course-card:hover,
+.stat-card:hover,
+.feature-card:hover,
+.lb-row:hover,
+.dc-card:hover,
+.badge-card:hover,
+.wstat-card:hover,
+.lesson-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--nx-shadow-md);
+}
+
+.progress-container,
+.lb-xp-bar-wrap,
+.lb-level-prog-wrap {
+    border-radius: 999px !important;
+    overflow: hidden;
+}
+
+.progress-bar,
+.lb-level-prog-fill,
+.lb-xp-bar {
+    transition: width var(--nx-motion-normal);
+}
+
+.main-content,
+.lesson-content-grid,
+.hc-app-container,
+.course-grid,
+.grid {
+    gap: var(--nx-space-2);
+}
+
+.app-shell,
+.course-main,
+.course-sidebar,
+.shell {
+    padding: var(--nx-space-3);
+}
+
+.form-input,
+input,
+select,
+textarea {
+    border-radius: var(--nx-radius-sm);
+    transition: border-color var(--nx-motion-fast), box-shadow var(--nx-motion-fast), background var(--nx-motion-fast);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.9);
+    outline-offset: 2px;
+}
+
+.lesson-header,
+.interactive-tabs,
+.editor-wrapper,
+.preview-wrapper,
+.quiz-wrapper,
+.drag-wrapper {
+    border-radius: var(--nx-radius-sm);
+}
+
+.xp-overlay .xp-popup,
+.lvlup-box,
+.modal-content {
+    border-radius: var(--nx-radius-lg);
+    box-shadow: var(--nx-shadow-lg);
+}
+
+@media (max-width: 960px) {
+    .main-content,
+    .hc-main,
+    .content-panel {
+        padding: var(--nx-space-2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}

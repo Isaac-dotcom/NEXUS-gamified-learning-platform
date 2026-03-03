@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - CSS Workshop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/css-course.css">
+    <link rel="stylesheet" href="css/premium-ui.css">
+    <link rel="stylesheet" href="css/aurora-theme.css">
+    
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dark">
+    <aside class="color-wheel-panel" aria-label="Color wheel">
+        <p class="color-wheel-title">Color Wheel</p>
+        <div id="color-wheel-canvas" class="color-wheel-canvas" role="slider" aria-label="Pick hue and saturation"></div>
+        <div class="color-wheel-slider-wrap">
+            <label for="color-wheel-value">Brightness</label>
+            <input id="color-wheel-value" type="range" min="0" max="100" value="100" aria-label="Brightness">
+        </div>
+        <div class="color-wheel-readout">
+            <span>HEX</span>
+            <code id="color-wheel-hex">#ffffff</code>
+        </div>
+        <div id="color-wheel-preview" class="color-wheel-preview" aria-hidden="true"></div>
+    </aside>
+    <div class="course-shell" id="course-shell">
+        <aside class="course-sidebar">
+            <a class="back-link" href="index.html#courses">&larr; Dashboard</a>
+            <h1>CSS Workshop</h1>
+            <p class="muted">Build layout systems, not property lists.</p>
+
+            <section class="progress-card">
+                <h3>Progress</h3>
+                <div class="stat-row"><span>XP</span><strong id="xp-value">0</strong></div>
+                <div class="stat-row"><span>Level</span><strong id="level-value">1</strong></div>
+                <div class="stat-row"><span>Course Level</span><strong id="module-progress">1 / 6</strong></div>
+                <div class="stat-row"><span>Streak</span><strong id="streak-value">1 day</strong></div>
+                <div class="progress-track"><div id="progress-fill"></div></div>
+            </section>
+
+            <nav class="module-nav" id="module-nav"></nav>
+        </aside>
+
+        <main class="course-main">
+            <header class="topbar">
+                <div>
+                    <h2 id="module-title">Module Title</h2>
+                    <p id="module-objective" class="muted"></p>
+                </div>
+                <div class="topbar-actions">
+                    <span class="stage-pill" id="stage-pill">Beginner</span>
+                    <span class="difficulty-pill" id="difficulty-pill">Tier 1</span>
+                    <button class="btn ghost" type="button" onclick="window.location.href='css-combat.html'">Code Combat</button>
+                </div>
+            </header>
+
+            <section class="lesson-panel card">
+                <h3 id="lesson-title">Lesson</h3>
+                <p id="lesson-content"></p>
+                <p id="standards-note" class="muted"></p>
+                <div class="topic-pill-wrap" id="topic-pills"></div>
+                <ul id="lesson-points"></ul>
+                <div class="analogy-box" id="analogy-box"></div>
+                <div id="terms-panel" class="terms-panel hidden">
+                    <h4>CSS Terms First</h4>
+                    <div id="terms-list" class="terms-list"></div>
+                </div>
+                <div class="lesson-grid">
+                    <div class="mini-card">
+                        <h4>Practice Exercises</h4>
+                        <ul id="practice-list"></ul>
+                    </div>
+                    <div class="mini-card">
+                        <h4>Challenge Task</h4>
+                        <p id="challenge-task"></p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>Common Mistakes</h4>
+                        <ul id="mistakes-list"></ul>
+                    </div>
+                    <div class="mini-card">
+                        <h4>Debugging Tips</h4>
+                        <ul id="debug-list"></ul>
+                    </div>
+                    <div class="mini-card full">
+                        <h4>Real-World Use Case</h4>
+                        <p id="use-case"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="workshop-grid">
+                <article class="card editor-card">
+                    <div class="card-head">
+                        <h3>Live CSS Editor</h3>
+                        <div class="inline-actions">
+                            <button class="btn" id="run-css">Run</button>
+                            <button class="btn ghost" id="reset-css">Reset</button>
+                            <button class="btn ghost" id="before-after">Before/After</button>
+                        </div>
+                    </div>
+                    <p id="editor-mode-note" class="muted"></p>
+                    <textarea id="css-editor" spellcheck="false"></textarea>
+                </article>
+
+                <article class="card preview-card">
+                    <div class="card-head">
+                        <h3>Preview</h3>
+                        <span class="preview-label">Desktop</span>
+                    </div>
+                    <div class="preview-wrap">
+                        <iframe id="preview-frame" title="CSS preview"></iframe>
+                    </div>
+                </article>
+            </section>
+
+            <section class="challenge-grid" id="challenge-grid">
+                <article class="card">
+                    <h3>Flex Alignment Challenge</h3>
+                    <p class="muted">Match target: <strong id="flex-target">justify-content: center; align-items: flex-end;</strong></p>
+                    <div class="challenge-controls">
+                        <label>justify-content
+                            <select id="justify-select">
+                                <option>flex-start</option>
+                                <option>center</option>
+                                <option>flex-end</option>
+                                <option>space-between</option>
+                                <option>space-around</option>
+                            </select>
+                        </label>
+                        <label>align-items
+                            <select id="align-select">
+                                <option>stretch</option>
+                                <option>flex-start</option>
+                                <option>center</option>
+                                <option>flex-end</option>
+                            </select>
+                        </label>
+                        <button class="btn" id="check-flex">Check</button>
+                    </div>
+                    <div class="flex-arena" id="flex-arena">
+                        <div></div><div></div><div></div>
+                    </div>
+                    <p id="flex-feedback" class="feedback"></p>
+                </article>
+
+                <article class="card">
+                    <h3>Layout Puzzle (Drag and Drop)</h3>
+                    <p class="muted">Place sections in page order.</p>
+                    <div class="drag-row" id="drag-source">
+                        <div draggable="true" class="drag-chip" data-name="header">header</div>
+                        <div draggable="true" class="drag-chip" data-name="nav">nav</div>
+                        <div draggable="true" class="drag-chip" data-name="main">main</div>
+                        <div draggable="true" class="drag-chip" data-name="footer">footer</div>
+                    </div>
+                    <div class="drop-row" id="drop-zone"></div>
+                    <button class="btn" id="check-layout">Check Order</button>
+                    <p id="layout-feedback" class="feedback"></p>
+                </article>
+
+                <article class="card">
+                    <h3>Spacing Correction Lab</h3>
+                    <p class="muted">Set gap to exactly <strong>20px</strong> and padding to <strong>16px</strong>.</p>
+                    <div class="slider-grid">
+                        <label>Gap: <span id="gap-val">8</span>px
+                            <input type="range" id="gap-slider" min="0" max="40" value="8">
+                        </label>
+                        <label>Padding: <span id="pad-val">8</span>px
+                            <input type="range" id="pad-slider" min="0" max="40" value="8">
+                        </label>
+                    </div>
+                    <div class="spacing-demo" id="spacing-demo">
+                        <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+                    </div>
+                    <button class="btn" id="check-spacing">Check Spacing</button>
+                    <p id="spacing-feedback" class="feedback"></p>
+                </article>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <h3>Level Quiz</h3>
+                    <span class="preview-label" id="quiz-progress">0 / 0</span>
+                </div>
+                <p id="quiz-question"></p>
+                <div id="quiz-options" class="quiz-options"></div>
+                <button class="btn" id="check-quiz">Submit Quiz Answer</button>
+                <p id="quiz-feedback" class="feedback"></p>
+            </section>
+
+            <section class="card">
+                <h3>Mini Project</h3>
+                <p id="mini-project-title"></p>
+                <ul id="mini-project-list"></ul>
+            </section>
+
+            <section class="card">
+                <h3>Mastery Roadmap</h3>
+                <div id="roadmap-list" class="roadmap-list"></div>
+            </section>
+
+            <section class="card hidden" id="capstone-card">
+                <h3>Final Project: Responsive Portfolio Page</h3>
+                <p id="capstone-overview">Create a production-ready responsive website using modern CSS architecture.</p>
+                <ul>
+                    <li>Build: Header, nav, hero, content sections, card grid, forms, footer.</li>
+                    <li>Pass: Accessibility, responsiveness, performance, maintainability.</li>
+                    <li>Score target: 85+ for certification.</li>
+                </ul>
+                <button class="btn" id="score-capstone">Score Capstone</button>
+                <p id="capstone-score" class="feedback"></p>
+            </section>
+
+            <section class="card hidden" id="certification-card">
+                <h3>Final Certification Test</h3>
+                <p>Pass all level checks and score 85+ in capstone to unlock the NEXUS CSS Master certificate.</p>
+                <button class="btn" id="run-certification">Run Certification Check</button>
+                <p id="certification-feedback" class="feedback"></p>
+            </section>
+
+            <footer class="lesson-footer">
+                <button class="btn ghost" id="prev-module">Previous</button>
+                <button class="btn" id="next-module">Next Module</button>
+            </footer>
+        </main>
+    </div>
+
+    <script src="js/css-course.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</body>
+</html>

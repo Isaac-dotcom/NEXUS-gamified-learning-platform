@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - JS CODE COMBAT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Outfit:wght@700;900&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="combat.css">
+    <link rel="stylesheet" href="css/premium-ui.css">
+    <link rel="stylesheet" href="css/aurora-theme.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="js/core-utils.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth-sync.js"></script>
+</head>
+<body class="combat-body">
+    <div id="combat-game-container" class="combat-scope">
+        <div id="combat-modal-overlay" class="hidden">
+            <div id="combat-modal-content">
+                <h2 id="modal-title">QUEST COMPLETED</h2>
+                <div class="stats-grid">
+                    <div class="stat-item"><span class="label">XP EARNED</span><span id="final-xp">0</span></div>
+                    <div class="stat-item"><span class="label">ACCURACY</span><span id="final-accuracy">0%</span></div>
+                    <div class="stat-item"><span class="label">RANK</span><span id="final-rank">S</span></div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="combat-restart-btn" class="action-btn next">RETRY QUEST</button>
+                    <button id="combat-dashboard-btn" class="action-btn primary" onclick="window.location.href='js-nexus.html'">BACK TO HQ</button>
+                </div>
+            </div>
+        </div>
+
+        <header class="combat-top-bar">
+            <button id="combat-exit-btn" class="combat-exit-btn" onclick="window.location.href='js-nexus.html'">← EXIT</button>
+            <div class="stat-center">
+                <div class="stat-pill"><span class="pill-label">TIME</span><span id="combat-timer">90</span></div>
+                <div class="stat-pill"><span class="pill-label">XP</span><span id="combat-xp">0</span></div>
+            </div>
+            <div class="combo-container">
+                <div id="combo-badge" class="combo-hidden"><span class="x">x</span><span id="combo-multiplier">1</span><div class="combo-label">COMBO</div></div>
+            </div>
+        </header>
+
+        <main class="combat-arena">
+            <section class="fighter player-side">
+                <div class="hp-wrapper">
+                    <div class="hp-info"><span>PLAYER</span><span id="player-hp-text">100/100</span></div>
+                    <div class="hp-bar-outer"><div id="player-hp-fill" class="hp-bar-inner player-bg" style="width:100%;"></div></div>
+                </div>
+                <div class="avatar-container"><div id="player-damage-pos"></div><div class="player-avatar">🛡️</div></div>
+            </section>
+            <div class="vs-divider"><div class="vs-glow"></div><div class="vs-circle">VS</div></div>
+            <section class="fighter enemy-side">
+                <div class="hp-wrapper">
+                    <div class="hp-info"><span>THE BUG EMPEROR</span><span id="enemy-hp-text">100/100</span></div>
+                    <div class="hp-bar-outer"><div id="enemy-hp-fill" class="hp-bar-inner enemy-bg" style="width:100%;"></div></div>
+                </div>
+                <div class="avatar-container">
+                    <div id="enemy-damage-pos"></div>
+                    <div class="villain-wrapper"><div class="villain-glitch" data-text="()">{()}</div></div>
+                </div>
+            </section>
+        </main>
+
+        <section class="challenge-panel">
+            <div class="panel-header">
+                <div class="panel-title-wrap">
+                    <span class="quest-tag">JS COMBAT</span>
+                    <span id="challenge-meta">SCENARIO 1 / 5</span>
+                </div>
+                <div id="difficulty-badge" class="difficulty-badge">BEGINNER</div>
+            </div>
+            <div class="level-tabs">
+                <button class="level-btn active" data-level="beginner">Beginner</button>
+                <button class="level-btn" data-level="intermediate">Intermediate</button>
+                <button class="level-btn" data-level="advanced">Advanced</button>
+            </div>
+            <p id="challenge-question">Fix the JavaScript issue to attack.</p>
+            <div class="editor-section">
+                <div class="editor-top"><span>SOURCE EDITOR</span><span id="editor-status">READY</span></div>
+                <div class="textarea-container">
+                    <div class="line-numbers">1<br>2<br>3<br>4<br>5<br>6</div>
+                    <textarea id="combat-code-editor" spellcheck="false" placeholder="Inject clean JavaScript here..."></textarea>
+                </div>
+            </div>
+            <div class="action-footer">
+                <div id="feedback-msg" class="feedback-msg"></div>
+                <div class="button-group">
+                    <button id="combat-submit-btn" class="action-btn primary">EXECUTE ATTACK</button>
+                    <button id="combat-next-btn" class="action-btn next hidden">CONTINUE</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="js-combat.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.initCombat) window.initCombat();
+        });
+    </script>
+</body>
+</html>

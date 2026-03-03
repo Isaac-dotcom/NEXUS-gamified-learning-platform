@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Flow Controller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/flow-controller.css">
+    <link rel="stylesheet" href="css/premium-ui.css">
+    <link rel="stylesheet" href="css/aurora-theme.css">
+    
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="fc-body">
+    <div class="fc-shell">
+        <header class="fc-header">
+            <a href="index.html#courses" class="fc-back">
+                <i data-lucide="arrow-left"></i>
+                <span>Dashboard</span>
+            </a>
+            <div class="fc-title-wrap">
+                <h1>Flow Controller</h1>
+                <p>Drag steps. Run. Watch the flow.</p>
+            </div>
+            <div class="fc-xp-pill">
+                <i data-lucide="zap"></i>
+                <span>Total XP:</span>
+                <strong id="total-xp">0</strong>
+            </div>
+        </header>
+
+        <section class="fc-hud">
+            <div class="hud-card">
+                <span class="hud-label">Level</span>
+                <strong id="level-label">1</strong>
+            </div>
+            <div class="hud-card">
+                <span class="hud-label">Current Step</span>
+                <strong id="current-step">0 / 0</strong>
+            </div>
+            <div class="hud-card">
+                <span class="hud-label">Flow Accuracy</span>
+                <strong id="accuracy-score">100%</strong>
+            </div>
+            <div class="hud-card">
+                <span class="hud-label">Execution Stability</span>
+                <div class="meter">
+                    <div class="meter-fill" id="stability-fill"></div>
+                </div>
+                <span id="stability-text">100%</span>
+            </div>
+        </section>
+
+        <main class="fc-main">
+            <section class="fc-panel">
+                <div class="panel-head">
+                    <h2>Mission View</h2>
+                    <p>Watch each step change the mission.</p>
+                </div>
+                <div class="objective-box">
+                    <span class="objective-label">Your Mission</span>
+                    <p id="level-objective" class="objective-text">Objective</p>
+                </div>
+                <div class="mission-quick">
+                    <span>1. Drag</span>
+                    <span>2. Run</span>
+                    <span>3. Fix</span>
+                </div>
+                <div class="mission-image-wrap">
+                    <img src="assets/flow-drone-mission.svg" alt="Mission drone" class="mission-image">
+                </div>
+                <div class="mission-scene">
+                    <div class="scene-row"><span>Power:</span><strong id="scene-power">OFF</strong></div>
+                    <div class="scene-row"><span>Gate:</span><strong id="scene-gate">CLOSED</strong></div>
+                    <div class="scene-row"><span>Storage:</span><strong id="scene-storage">LOCKED</strong></div>
+                    <div class="scene-row"><span>Payload:</span><strong id="scene-core">NOT COLLECTED</strong></div>
+                    <div class="scene-row"><span>Cooling:</span><strong id="scene-cooling">OFF</strong></div>
+                    <div class="scene-row"><span>Transfer Beam:</span><strong id="scene-beam">OFF</strong></div>
+                </div>
+                <div id="feedback-box" class="feedback info">
+                    Arrange commands, then run the sequence.
+                </div>
+                <div class="level-nav">
+                    <button class="fc-btn ghost" id="prev-level-btn">Previous Level</button>
+                    <button class="fc-btn primary" id="next-level-btn" disabled>Next Level</button>
+                </div>
+            </section>
+
+            <section class="fc-panel">
+                <div class="panel-head">
+                    <h2>Execution Stack</h2>
+                    <p>Execution flows from top to bottom.</p>
+                </div>
+                <div id="execution-stack" class="execution-stack"></div>
+                <div class="controls">
+                    <button class="fc-btn primary" id="run-btn">Run</button>
+                    <button class="fc-btn" id="step-btn">Step</button>
+                    <button class="fc-btn" id="restart-btn">Restart</button>
+                    <button class="fc-btn ghost" id="clear-btn">Clear Stack</button>
+                </div>
+            </section>
+
+            <section class="fc-panel">
+                <div class="panel-head">
+                    <h2>Command Bank</h2>
+                    <p>Commands are jumbled. Put them in the right flow.</p>
+                </div>
+                <div id="command-bank" class="command-bank"></div>
+            </section>
+        </main>
+
+    </div>
+
+    <div id="fc-chat-bubble" class="fc-chat-bubble">
+        <div class="bubble-content" id="bubble-text">Ready to control the flow?</div>
+        <div class="bubble-actions" id="bubble-actions"></div>
+    </div>
+
+    <button id="helper-toggle" class="fc-helper-toggle" aria-label="Open helper chat">
+        <img src="assets/cat-mascot3.jpg.jpeg" alt="Flow Guide Cat" id="mascot-img">
+    </button>
+
+    <aside id="helper-panel" class="fc-helper-panel" aria-live="polite">
+        <div class="helper-head">
+            <strong>Flow Architect Guide</strong>
+            <button id="helper-close" class="helper-close" aria-label="Close helper">x</button>
+        </div>
+        <div id="helper-status" class="helper-status">I'm here to help you master execution order.</div>
+        <div id="helper-hint" class="helper-hint"></div>
+        <div class="helper-actions">
+            <button id="helper-hint-btn" class="fc-btn">Give Hint</button>
+            <button id="helper-why-btn" class="fc-btn primary">Why this section?</button>
+        </div>
+    </aside>
+
+    <script src="js/flow-controller.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</body>
+
+</html>

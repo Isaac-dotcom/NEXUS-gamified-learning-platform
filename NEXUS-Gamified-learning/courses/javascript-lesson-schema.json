@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JavaScript Nexus Lesson Schema",
+  "type": "object",
+  "required": [
+    "id",
+    "level",
+    "title",
+    "topics",
+    "explanation",
+    "codeExample",
+    "visualDiagram",
+    "interactiveExercise",
+    "miniChallenge",
+    "debugTask",
+    "realWorldCase",
+    "xpReward",
+    "sourceRefs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[bia]-[0-9]{2}$"
+    },
+    "level": {
+      "type": "string",
+      "enum": ["beginner", "intermediate", "advanced"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "js_tutorial",
+          "js_syntax",
+          "js_variables",
+          "js_data_types",
+          "js_operators",
+          "js_if_conditions",
+          "js_loops",
+          "js_strings",
+          "js_numbers",
+          "js_functions",
+          "js_objects",
+          "js_scope",
+          "js_dates",
+          "js_temporal",
+          "js_arrays",
+          "js_sets",
+          "js_maps",
+          "js_iterations",
+          "js_math",
+          "js_regexp",
+          "js_destructuring",
+          "js_errors",
+          "js_debugging",
+          "js_conventions",
+          "js_references_memory",
+          "js_versions",
+          "js_2026_features",
+          "js_html_dom",
+          "js_events",
+          "dom_manipulation",
+          "interactive_ui_logic"
+        ]
+      }
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 80
+    },
+    "codeExample": {
+      "type": "object",
+      "required": ["language", "source"],
+      "properties": {
+        "language": { "type": "string", "const": "javascript" },
+        "source": { "type": "string", "minLength": 20 }
+      }
+    },
+    "visualDiagram": {
+      "type": "object",
+      "required": ["type", "content"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["flow", "memory", "timeline", "state", "dom_tree"]
+        },
+        "content": { "type": "string", "minLength": 20 }
+      }
+    },
+    "interactiveExercise": {
+      "type": "object",
+      "required": ["prompt", "starterCode", "expectedOutcome"],
+      "properties": {
+        "prompt": { "type": "string", "minLength": 20 },
+        "starterCode": { "type": "string", "minLength": 10 },
+        "expectedOutcome": { "type": "string", "minLength": 10 }
+      }
+    },
+    "miniChallenge": {
+      "type": "object",
+      "required": ["goal", "constraints", "successCriteria"],
+      "properties": {
+        "goal": { "type": "string", "minLength": 20 },
+        "constraints": { "type": "array", "items": { "type": "string" } },
+        "successCriteria": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "debugTask": {
+      "type": "object",
+      "required": ["buggyCode", "bugType", "fixExpectation"],
+      "properties": {
+        "buggyCode": { "type": "string", "minLength": 20 },
+        "bugType": {
+          "type": "string",
+          "enum": ["syntax", "runtime", "logic", "async", "dom"]
+        },
+        "fixExpectation": { "type": "string", "minLength": 20 }
+      }
+    },
+    "realWorldCase": {
+      "type": "string",
+      "minLength": 30
+    },
+    "xpReward": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 200
+    },
+    "badgeUnlocks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "url"],
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}
+

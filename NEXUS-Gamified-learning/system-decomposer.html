@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - System Decomposer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/system-decomposer.css">
+    <link rel="stylesheet" href="css/premium-ui.css">
+    <link rel="stylesheet" href="css/aurora-theme.css">
+    
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="sd-body">
+    <div class="sd-shell">
+        <header class="sd-header">
+            <a href="index.html#courses" class="sd-back"><i data-lucide="arrow-left"></i> Dashboard</a>
+            <div>
+                <h1>System Decomposer</h1>
+                <p>Train your thinking: break big problems into clear steps.</p>
+            </div>
+            <div class="sd-score">
+                <div>XP <strong id="xp-val">0</strong></div>
+                <div>Complexity <strong id="complexity-val">0%</strong></div>
+                <div>Focus <strong id="focus-val">100%</strong></div>
+                <div id="badge-pill" class="badge-pill">Badge Locked</div>
+            </div>
+        </header>
+
+        <section class="sd-progress">
+            <button class="mission-tab active" data-mission="1">1. Giant Task</button>
+            <button class="mission-tab" data-mission="2" disabled>2. Micro-Step</button>
+            <button class="mission-tab" data-mission="3" disabled>3. Dependency</button>
+            <button class="mission-tab" data-mission="4" disabled>4. Chunk Chaos</button>
+            <button class="mission-tab" data-mission="5" disabled>5. Headache</button>
+        </section>
+
+        <main class="sd-main">
+            <section class="sd-panel" id="mission-content"></section>
+            <section class="sd-panel side">
+                <h3>Mission Feedback</h3>
+                <div id="feedback" class="feedback info">Start Mission 1.</div>
+                <div class="meter-wrap">
+                    <span>Complexity Meter</span>
+                    <div class="meter">
+                        <div id="complexity-fill" class="meter-fill"></div>
+                    </div>
+                </div>
+                <div class="meter-wrap">
+                    <span>Focus Meter</span>
+                    <div class="meter">
+                        <div id="focus-fill" class="meter-fill focus"></div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="check-btn" class="sd-btn primary">Check Mission</button>
+                    <button id="next-btn" class="sd-btn" disabled>Next Mission</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="sd-chat-bubble" class="sd-chat-bubble">
+        <div class="bubble-content" id="bubble-text">Need help? I'm here!</div>
+        <div class="bubble-actions" id="bubble-actions"></div>
+    </div>
+
+    <button id="helper-toggle" class="sd-helper-toggle" aria-label="Open helper chat">
+        <img src="assets/cat-mascot2.jpg.jpeg" alt="Helper cat" id="mascot-img">
+    </button>
+
+    <aside id="helper-panel" class="sd-helper-panel" aria-live="polite">
+        <div class="helper-head">
+            <strong>Decomposer Helper</strong>
+            <button id="helper-close" class="helper-close" aria-label="Close helper">x</button>
+        </div>
+        <div id="helper-status" class="helper-status">Need a nudge? Ask for a hint.</div>
+        <div id="helper-hint" class="helper-hint"></div>
+        <div class="helper-actions">
+            <button id="helper-hint-btn" class="sd-btn">Give Hint</button>
+            <button id="helper-reveal-btn" class="sd-btn primary" disabled>Reveal Answer</button>
+        </div>
+    </aside>
+
+    <script src="js/system-decomposer.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</body>
+
+</html>

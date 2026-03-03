@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS — HTML Mastery Course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/course.css">
+    <link rel="stylesheet" href="css/premium-ui.css">
+    <link rel="stylesheet" href="css/aurora-theme.css">
+    
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- Firebase SDKs (Compat Version) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="js/core-utils.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth-sync.js"></script>
+</head>
+
+<body class="hc-body">
+
+    <!-- XP/Level-up Overlay -->
+    <div id="xp-overlay" class="xp-overlay hidden">
+        <div class="xp-popup">
+            <div class="xp-popup-icon">⚡</div>
+            <h2 id="xp-title">Level Up!</h2>
+            <div class="xp-amount" id="xp-amount">+50 XP</div>
+            <button class="btn btn-primary" onclick="HCApp.closeOverlay()">Continue &rarr;</button>
+        </div>
+    </div>
+
+    <div class="hc-app-container">
+
+        <!-- Sidebar -->
+        <aside class="hc-sidebar">
+            <div class="hc-sidebar-header">
+                <a href="index.html#courses" class="back-link">
+                    <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Dashboard
+                </a>
+                <div class="hc-brand">
+                    <i data-lucide="code-2" style="width:18px;height:18px;color:#6366f1;"></i>
+                    <span>HTML Mastery</span>
+                </div>
+            </div>
+
+            <!-- Player Stats -->
+            <div class="player-stats">
+                <div class="stat-pill">
+                    <i data-lucide="award" style="width:13px;height:13px;color:#a78bfa;"></i>
+                    <span>Lv.</span><span class="stat-val" id="user-level">1</span>
+                </div>
+                <div class="stat-pill">
+                    <i data-lucide="zap" style="width:13px;height:13px;color:#f59e0b;"></i>
+                    <span class="stat-val" id="user-xp">0</span><span>XP</span>
+                </div>
+                <div class="stat-pill">
+                    <i data-lucide="flame" style="width:13px;height:13px;color:#ef4444;"></i>
+                    <span class="stat-val" id="user-streak">0</span>
+                </div>
+            </div>
+
+            <!-- Level Selector / Accordion -->
+            <div class="level-selector" id="level-accordion">
+                <!-- Beginner Group -->
+                <div class="level-group" id="group-beginner">
+                    <button class="level-btn active" data-level="beginner" onclick="HCApp.switchLevel('beginner')">
+                        <div class="lb-level-top">
+                            <span><i data-lucide="seedling" style="width:13px;height:13px;"></i> Beginner</span>
+                            <span class="progress-text" id="prog-beginner">0/8</span>
+                        </div>
+                        <div class="lb-level-prog-wrap">
+                            <div class="lb-level-prog-fill" id="fill-beginner" style="--prog-color:#10b981;"></div>
+                        </div>
+                    </button>
+                    <div class="lesson-list-container" id="list-beginner"></div>
+                </div>
+
+                <!-- Intermediate Group -->
+                <div class="level-group" id="group-intermediate">
+                    <button class="level-btn locked" data-level="intermediate" id="btn-intermediate"
+                        onclick="HCApp.switchLevel('intermediate')">
+                        <div class="lb-level-top">
+                            <span><i data-lucide="layers" style="width:13px;height:13px;"></i> Intermediate</span>
+                            <span class="lock-icon" id="hc-lock-intermediate"><i data-lucide="lock"
+                                    style="width:11px;height:11px;"></i></span>
+                            <span class="progress-text" id="prog-intermediate" style="display:none;"></span>
+                        </div>
+                        <div class="lb-level-prog-wrap">
+                            <div class="lb-level-prog-fill" id="fill-intermediate" style="--prog-color:#6366f1;"></div>
+                        </div>
+                    </button>
+                    <div class="lesson-list-container" id="list-intermediate"></div>
+                </div>
+
+                <!-- Advanced Group -->
+                <div class="level-group" id="group-advanced">
+                    <button class="level-btn locked" data-level="advanced" id="btn-advanced"
+                        onclick="HCApp.switchLevel('advanced')">
+                        <div class="lb-level-top">
+                            <span><i data-lucide="zap" style="width:13px;height:13px;"></i> Advanced</span>
+                            <span class="lock-icon" id="hc-lock-advanced"><i data-lucide="lock"
+                                    style="width:11px;height:11px;"></i></span>
+                            <span class="progress-text" id="prog-advanced" style="display:none;"></span>
+                        </div>
+                        <div class="lb-level-prog-wrap">
+                            <div class="lb-level-prog-fill" id="fill-advanced" style="--prog-color:#f59e0b;"></div>
+                        </div>
+                    </button>
+                    <div class="lesson-list-container" id="list-advanced"></div>
+                </div>
+
+                <!-- Combat Group -->
+                <div class="level-group" id="group-combat">
+                    <button class="level-btn" data-level="combat" id="btn-combat" onclick="HCApp.switchLevel('combat')">
+                        <div class="lb-level-top">
+                            <span><i data-lucide="swords" style="width:13px;height:13px;"></i> CODE COMBAT [html]</span>
+                            <span class="lock-icon" id="hc-lock-combat" style="display:none;"><i data-lucide="lock"
+                                    style="width:11px;height:11px;"></i></span>
+                        </div>
+                    </button>
+                    <div class="lesson-list-container" id="list-combat"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="hc-main">
+
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="content-panel active">
+                <div class="welcome-hero">
+                    <div class="welcome-glow"></div>
+                    <i data-lucide="code-2" style="width:48px;height:48px;color:#6366f1;"></i>
+                    <h1>HTML Mastery</h1>
+                    <p>Learn by doing. Build real things. Level up as you go.</p>
+                </div>
+                <div class="welcome-stats">
+                    <div class="wstat-card">
+                        <div class="wstat-icon" style="background:rgba(99,102,241,0.15);">⚡</div>
+                        <div>
+                            <div class="wstat-val" id="total-xp-display">0</div>
+                            <div class="wstat-label">Total XP</div>
+                        </div>
+                    </div>
+                    <div class="wstat-card">
+                        <div class="wstat-icon" style="background:rgba(16,185,129,0.15);">📚</div>
+                        <div>
+                            <div class="wstat-val" id="completed-lessons-display">0</div>
+                            <div class="wstat-label">Lessons Done</div>
+                        </div>
+                    </div>
+                    <div class="wstat-card">
+                        <div class="wstat-icon" style="background:rgba(245,158,11,0.15);">🔥</div>
+                        <div>
+                            <div class="wstat-val" id="welcome-streak">0</div>
+                            <div class="wstat-label">Day Streak</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Daily Challenge Card -->
+                <div class="daily-challenge-card" id="daily-challenge-card">
+                    <div class="dc-header">
+                        <div class="dc-title-row">
+                            <span class="dc-flame">🔥</span>
+                            <h3 class="dc-title">Daily Challenge</h3>
+                            <span class="dc-badge" id="dc-badge">Today</span>
+                        </div>
+                        <span class="dc-resets" id="dc-resets">Resets in <span id="dc-timer">--:--:--</span></span>
+                    </div>
+                    <div class="dc-body">
+                        <div class="dc-lesson-pill" id="dc-lesson-pill">—</div>
+                        <p class="dc-desc" id="dc-desc">Loading today's challenge…</p>
+                        <div class="dc-rewards">
+                            <span class="dc-reward-pill" id="dc-xp-reward"><i data-lucide="zap"
+                                    style="width:11px;height:11px;"></i> +30 XP</span>
+                            <span class="dc-reward-pill streak-pill"><i data-lucide="flame"
+                                    style="width:11px;height:11px;"></i> Streak bonus</span>
+                        </div>
+                    </div>
+                    <button class="dc-start-btn" id="dc-start-btn" onclick="DailyChallenge.start()">
+                        <i data-lucide="play-circle" style="width:15px;height:15px;"></i>
+                        <span id="dc-btn-text">Start Challenge</span>
+                    </button>
+                </div>
+
+                <p class="welcome-cta">Select a lesson from the sidebar to begin</p>
+            </div>
+
+            <!-- Lesson View -->
+            <div id="lesson-view" class="content-panel hidden">
+
+                <!-- Lesson Header -->
+                <header class="lesson-header">
+                    <div class="lesson-header-left">
+                        <div class="lesson-number-badge" id="lesson-num-badge">L1</div>
+                        <div>
+                            <h2 id="lesson-title">Lesson Title</h2>
+                            <div class="lesson-meta">
+                                <span id="lesson-xp-badge" class="xp-badge">+0 XP</span>
+                                <span class="lesson-meta-sep">·</span>
+                                <span id="lesson-type-badge" class="lesson-type-tag">Theory + Code</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lesson-header-progress">
+                        <div class="lhp-label" id="lhp-label">0 / 0 lessons</div>
+                        <div class="progress-container" style="width:120px;height:6px;margin-top:4px;">
+                            <div class="progress-bar" id="lesson-progress-bar" style="width:0%;"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Content Grid -->
+                <div class="lesson-content-grid">
+
+                    <!-- Theory Panel -->
+                    <div class="lesson-text" id="lesson-text"></div>
+
+                    <!-- Interactive Panel -->
+                    <div class="lesson-interactive">
+
+                        <!-- Tabs -->
+                        <div class="interactive-tabs">
+                            <button class="tab-btn active" id="tabBtn-editor" onclick="HCApp.switchTab('editor')">
+                                <i data-lucide="code-2" style="width:13px;height:13px;"></i> Code
+                            </button>
+                            <button class="tab-btn" id="tabBtn-dragdrop" onclick="HCApp.switchTab('dragdrop')">
+                                <i data-lucide="move" style="width:13px;height:13px;"></i> Challenge
+                            </button>
+                            <button class="tab-btn" id="tabBtn-quiz" onclick="HCApp.switchTab('quiz')">
+                                <i data-lucide="help-circle" style="width:13px;height:13px;"></i> Quiz
+                            </button>
+                            <div class="tab-indicator" id="tab-indicator"></div>
+                        </div>
+
+                        <!-- Code Editor Tab -->
+                        <div id="tab-editor" class="tab-content active">
+                            <div class="editor-wrapper">
+                                <div class="editor-header">
+                                    <span class="editor-lang-badge">HTML</span>
+                                    <div class="editor-actions">
+                                        <button class="editor-action-btn run-btn" onclick="HCApp.runCode()"
+                                            title="Run Code">
+                                            <i data-lucide="play" style="width:13px;height:13px;"></i> Run
+                                        </button>
+                                        <button class="editor-action-btn reset-btn" onclick="HCApp.resetCode()"
+                                            title="Reset to starter">
+                                            <i data-lucide="rotate-ccw" style="width:13px;height:13px;"></i> Reset
+                                        </button>
+                                    </div>
+                                </div>
+                                <textarea id="code-editor" class="code-textarea" spellcheck="false" autocorrect="off"
+                                    autocapitalize="off"></textarea>
+                            </div>
+                            <div class="preview-wrapper">
+                                <div class="preview-header">
+                                    <i data-lucide="monitor" style="width:12px;height:12px;"></i>
+                                    <span>Live Preview</span>
+                                    <div class="preview-dots">
+                                        <span style="background:#ef4444;"></span>
+                                        <span style="background:#f59e0b;"></span>
+                                        <span style="background:#10b981;"></span>
+                                    </div>
+                                </div>
+                                <iframe id="code-preview" title="Live preview"></iframe>
+                            </div>
+                        </div>
+
+                        <!-- Challenge (Drag & Drop) Tab -->
+                        <div id="tab-dragdrop" class="tab-content">
+                            <div class="drag-section-header">
+                                <div>
+                                    <h4 class="drag-title">🧩 Arrange the Elements</h4>
+                                    <p class="drag-subtitle">Drag and drop to put the HTML in the correct order.</p>
+                                </div>
+                                <button class="drag-shuffle-btn" id="drag-shuffle-btn"
+                                    onclick="HCApp.shuffleDragItems()" title="Shuffle">
+                                    <i data-lucide="shuffle" style="width:14px;height:14px;"></i>
+                                </button>
+                            </div>
+                            <div id="drag-container" class="drag-wrapper"></div>
+                            <div class="drag-actions">
+                                <button class="check-btn" id="check-answer-btn" onclick="HCApp.checkDragDrop()">
+                                    <i data-lucide="check-circle" style="width:15px;height:15px;"></i>
+                                    Check Answer
+                                </button>
+                                <button class="drag-reset-btn" onclick="HCApp.resetDragDrop()" title="Reset order">
+                                    <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Reset
+                                </button>
+                            </div>
+                            <div id="drag-feedback" class="feedback-msg"></div>
+                        </div>
+
+                        <!-- Quiz Tab -->
+                        <div id="tab-quiz" class="tab-content">
+                            <div class="quiz-header-row">
+                                <h4 class="quiz-section-title">📝 Knowledge Check</h4>
+                                <span class="quiz-count-badge" id="quiz-count-badge">0 / 0</span>
+                            </div>
+                            <div id="quiz-container" class="quiz-wrapper"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Footer Nav -->
+                <footer class="lesson-footer">
+                    <button class="nav-btn prev-btn" onclick="HCApp.prevLesson()">
+                        <i data-lucide="arrow-left" style="width:15px;height:15px;"></i> Previous
+                    </button>
+                    <div class="lesson-footer-status" id="lesson-footer-status"></div>
+                    <button class="nav-btn next-btn" onclick="HCApp.completeLesson()">
+                        Complete &amp; Next <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+                    </button>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cat Mascot -->
+    <div id="cat-mascot" class="cat-mascot">
+        <div id="cat-bubble" class="cat-bubble hidden">
+            <span id="cat-bubble-text">Hey! 👋 Read the lesson carefully before the quiz!</span>
+            <div class="cat-bubble-arrow"></div>
+        </div>
+        <img src="assets/cat-mascot.jpg" alt="Cool Cat Tutor" id="cat-img" onclick="CatMascot.toggle()">
+    </div>
+
+    <script src="js/html-course.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</body>
+
+</html>
+
+
+
+

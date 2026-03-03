@@ -1,0 +1,42 @@
+<svg width="380" height="380" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blue mission drone">
+  <rect width="380" height="380" fill="#eceff1"/>
+
+  <g stroke="#243447" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="190" y1="188" x2="112" y2="150"/>
+    <line x1="190" y1="188" x2="268" y2="150"/>
+    <line x1="172" y1="210" x2="112" y2="235"/>
+    <line x1="208" y1="210" x2="268" y2="235"/>
+  </g>
+
+  <g fill="#38bdf8" stroke="#243447" stroke-width="4">
+    <ellipse cx="190" cy="190" rx="78" ry="46"/>
+    <path d="M145 180 L190 146 L238 180 L214 228 L166 228 Z" fill="#7dd3fc"/>
+    <rect x="183" y="152" width="14" height="48" rx="6" fill="#f59e0b"/>
+  </g>
+
+  <g fill="#475569" stroke="#243447" stroke-width="4">
+    <circle cx="190" cy="218" r="24"/>
+    <circle cx="190" cy="218" r="11" fill="#0ea5e9"/>
+    <rect x="168" y="238" width="44" height="16" rx="8" fill="#64748b"/>
+  </g>
+
+  <g fill="#7dd3fc" stroke="#243447" stroke-width="4">
+    <circle cx="102" cy="146" r="15"/>
+    <circle cx="278" cy="146" r="15"/>
+    <circle cx="106" cy="240" r="15"/>
+    <circle cx="274" cy="240" r="15"/>
+  </g>
+
+  <g fill="#38bdf8" stroke="#243447" stroke-width="3">
+    <ellipse cx="80" cy="128" rx="30" ry="7"/>
+    <ellipse cx="124" cy="128" rx="30" ry="7"/>
+    <ellipse cx="256" cy="128" rx="30" ry="7"/>
+    <ellipse cx="300" cy="128" rx="30" ry="7"/>
+    <ellipse cx="84" cy="222" rx="30" ry="7"/>
+    <ellipse cx="128" cy="222" rx="30" ry="7"/>
+    <ellipse cx="252" cy="222" rx="30" ry="7"/>
+    <ellipse cx="296" cy="222" rx="30" ry="7"/>
+  </g>
+
+  <ellipse cx="190" cy="306" rx="96" ry="16" fill="#94a3b8" opacity="0.35"/>
+</svg>
